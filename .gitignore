@@ -11,3 +11,6 @@ __pycache__/
 *.sqlite
 *.sqlite-*
 *.db
+
+# Personal notes for recording the demo (kept local)
+DEMO_SCRIPT.md
