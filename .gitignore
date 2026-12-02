@@ -1,0 +1,13 @@
+# Secrets - never commit your API key
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local conversation state (SQLite checkpoints)
+*.sqlite
+*.sqlite-*
+*.db
