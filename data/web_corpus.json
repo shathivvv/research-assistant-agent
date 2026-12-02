@@ -1,0 +1,77 @@
+[
+  {
+    "title": "What is LangGraph? Building stateful agents as graphs",
+    "url": "https://web.sim/langgraph-overview",
+    "content": "LangGraph is a library for building stateful, multi-step LLM applications as graphs. Each node is a Python function that reads the shared state and returns an update. Edges define control flow, and conditional edges let the application choose the next node at runtime based on the state, which is how agents loop, branch and decide when to stop. Unlike a linear chain, a graph can contain cycles, so an agent can research, evaluate and research again."
+  },
+  {
+    "title": "LangGraph persistence: checkpointers and threads",
+    "url": "https://web.sim/langgraph-checkpointers",
+    "content": "LangGraph persists graph state through checkpointers. After every node runs, the checkpointer saves a snapshot of the state under a thread_id. Calling the graph again with the same thread_id resumes from the saved state, giving the agent memory across turns. MemorySaver keeps checkpoints in RAM and is lost on restart; SqliteSaver and PostgresSaver write to a database so conversations survive process restarts. Checkpoints also enable time travel debugging and human-in-the-loop interrupts."
+  },
+  {
+    "title": "Agent architectures: ReAct vs plan-and-execute",
+    "url": "https://web.sim/agent-architectures",
+    "content": "ReAct agents interleave reasoning and acting: the model thinks, calls a tool, observes the result and repeats. It is flexible but can wander and spend many LLM calls. Plan-and-execute agents first ask a planner to break the task into steps, then an executor works through them, and a final step synthesises the result. Planning up front makes behaviour more predictable and cheaper, at the cost of being less adaptive when early results change what should be asked next. Hybrid designs re-plan after evaluating intermediate results."
+  },
+  {
+    "title": "How LLM tool calling works",
+    "url": "https://web.sim/llm-tool-calling",
+    "content": "Tool calling lets a language model request that the application run a function. The developer describes each tool with a name, a description and a JSON schema for its arguments. The model returns a structured tool call instead of text; the application executes the function and sends the result back as a tool message. Good tool descriptions matter more than clever prompts, because the model chooses tools based on those descriptions. Tool errors should be returned to the model as messages so it can recover rather than crash."
+  },
+  {
+    "title": "Retrieval-augmented generation (RAG) explained",
+    "url": "https://web.sim/rag-explained",
+    "content": "Retrieval-augmented generation grounds a language model in external documents. A retriever finds passages relevant to the question, and the model answers using those passages as context. RAG reduces hallucination, keeps answers current without retraining, and makes it possible to cite sources. Retrieval can be lexical, such as BM25 keyword ranking, or semantic, using vector embeddings; hybrid search combines both for better recall."
+  },
+  {
+    "title": "BM25 vs vector search: choosing a retriever",
+    "url": "https://web.sim/bm25-vs-vector-search",
+    "content": "BM25 ranks documents by term frequency and inverse document frequency. It is fast, transparent and needs no model, but it only matches exact words. Vector search embeds text into vectors and finds semantically similar passages, matching synonyms and paraphrases, but it needs an embedding model and an index such as FAISS, pgvector or a vector database. Many production systems use hybrid retrieval and a reranker."
+  },
+  {
+    "title": "Why LLM agents hallucinate and how citations help",
+    "url": "https://web.sim/hallucination-and-citations",
+    "content": "Language models can produce fluent but unsupported statements. Requiring the model to cite a numbered source for every claim, and only allowing sources that were actually retrieved, makes unsupported claims visible and easier to check. When evidence is missing, a well-designed agent should say so explicitly rather than fill the gap from its own memory."
+  },
+  {
+    "title": "Evaluating LLM agents in production",
+    "url": "https://web.sim/evaluating-agents",
+    "content": "Agent evaluation looks at final answer quality and at the trajectory: which tools were called, how many steps were taken and whether errors were recovered. Useful metrics include task success rate, citation accuracy, tool error rate, latency and cost per task. Teams build regression suites of representative queries and run them on every change, often using an LLM as a judge alongside deterministic checks."
+  },
+  {
+    "title": "What is an ERP system?",
+    "url": "https://web.sim/erp-overview",
+    "content": "Enterprise resource planning (ERP) software integrates core business processes such as finance, procurement, inventory, sales and human resources into one system with a shared database. For manufacturers, ERP handles purchase orders, bills of materials, production planning and costing. Its value comes from a single source of truth across departments; its weaknesses are rigid workflows and a large amount of manual, repetitive data entry."
+  },
+  {
+    "title": "Warehouse management systems (WMS) explained",
+    "url": "https://web.sim/wms-overview",
+    "content": "A warehouse management system controls the movement and storage of goods inside a warehouse: receiving, put-away, slotting, picking, packing and shipping. A WMS tracks inventory down to the bin location and optimises pick paths. Common efficiency levers include ABC slotting, which places fast-moving items close to packing stations, wave picking and cycle counting instead of full stocktakes."
+  },
+  {
+    "title": "Manufacturing execution systems (MES): the shop-floor layer",
+    "url": "https://web.sim/mes-overview",
+    "content": "A manufacturing execution system tracks and controls production on the shop floor in real time. It dispatches work orders to machines and operators, records production data, enforces quality checks and provides traceability from raw material to finished product. MES sits between ERP, which plans what to make, and machine-level automation, which makes it. Key metrics include overall equipment effectiveness (OEE), scrap rate and cycle time."
+  },
+  {
+    "title": "AI agents in manufacturing: from predictive maintenance to autonomous planning",
+    "url": "https://web.sim/ai-agents-manufacturing",
+    "content": "Manufacturers are applying AI agents to routine operational work. Examples include predictive maintenance agents that read machine sensor data and open maintenance tickets, procurement agents that draft purchase orders when stock falls below reorder points, and planning agents that reschedule production when a machine goes down. The main challenges are data quality across ERP, WMS and MES, integration with legacy systems, and keeping a human in the loop for high-impact decisions."
+  },
+  {
+    "title": "Predictive maintenance with machine learning",
+    "url": "https://web.sim/predictive-maintenance",
+    "content": "Predictive maintenance uses sensor data such as vibration, temperature and current draw to forecast equipment failure before it happens. Compared with fixed-schedule maintenance it reduces unplanned downtime and avoids replacing healthy parts. Typical approaches include anomaly detection on sensor streams and remaining-useful-life regression models. Success depends on labelled failure history, which many plants lack."
+  },
+  {
+    "title": "Multi-agent systems: when one agent is not enough",
+    "url": "https://web.sim/multi-agent-systems",
+    "content": "Multi-agent systems split work between specialised agents, for example a researcher, a writer and a reviewer, coordinated by a supervisor. Specialisation keeps each prompt focused and lets agents use different tools. The cost is more LLM calls, more latency and harder debugging, so a single agent with a well-structured graph is often the better starting point."
+  },
+  {
+    "title": "Human-in-the-loop patterns for AI agents",
+    "url": "https://web.sim/human-in-the-loop",
+    "content": "Human-in-the-loop designs pause an agent before risky actions so a person can approve, edit or reject them. In LangGraph this is done with interrupts: the graph stops at a node, the state is checkpointed, and execution resumes when the human responds. Approval steps are common for actions with financial impact, such as releasing purchase orders or changing production schedules."
+  }
+]
